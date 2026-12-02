@@ -1,48 +1,211 @@
-<html>
-  <head>
-    <meta charset='utf-8'>
-    <link rel="stylesheet" type="text/css" href="desktop/sources/links/main.css"/>
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="favicon.ico">
-    <script type="text/javascript">function require(name){ console.warn('Failed to require '+name) }</script>
-    <script type="text/javascript" src="desktop/sources/scripts/lib/acels.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/lib/theme.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/lib/history.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/lib/source.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/core/library.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/core/io.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/core/operator.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/core/orca.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/core/transpose.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/core/io/cc.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/core/io/midi.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/core/io/mono.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/core/io/osc.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/core/io/udp.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/clock.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/commander.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/cursor.js"></script>
-    <script type="text/javascript" src="desktop/sources/scripts/client.js"></script>
-    <title>Orca</title>
-  </head>
-  <body>
-    <script>
-      'use strict'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Trecxie C. Odias Portfolio</title> 
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+  
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+  body { 
+    font-family: "Poppins", sans-serif; 
+    background: #D981BB; 
+    color: #074D16;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  
+  /* HERO */
+  header { 
+    background: white;
+    text-align: center; 
+    padding: 100px 20px; 
+    border-radius: 25px; 
+    margin-bottom: 30px;
+    box-shadow: 0 10px 40px rgba(59,130,246,0.15);
+  }
+  header h1 { 
+    font-size: 3em; 
+    color: #074D16; 
+    margin-bottom: 10px;
+  }
+  header .tagline { 
+    font-size: 1.2em; 
+    color: #D981BB    ; 
+    margin-bottom: 20px;
+  }
+  .badge {
+    display: inline-block;
+    background: #FEF3C7;
+    color: #D981BB;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9em;
+  }
+  
+  /* NAV */
+  nav { 
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    padding: 18px; 
+    border-radius: 20px; 
+    text-align: center;
+    margin-bottom: 30px;
+    position: sticky;
+    top: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  }
+  nav a { 
+    margin: 0 12px; 
+    text-decoration: none; 
+    color: #D981BB; 
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+  }
+  nav a:hover { background: #074D16; color: white;}
+ 
+  
+  /* SECTIONS */
+  section { 
+    background: white; 
+    padding: 40px; 
+    margin: 30px 0; 
+    border-radius: 25px; 
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  }
+  h2 { 
+    color: #D981BB; 
+    margin-bottom: 25px; 
+    font-size: 2em;
+    border-bottom: 3px solid #074D16;
+    padding-bottom: 10px;
+    display: inline-block;
+  }
+  
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .profile-pic {
+    width: 90%;
+    height: 90;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #FACC15;
+  }
+  .info-item { 
+    background: #F0F9FF;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 12px 0;
+    border-left: 4px solid #3B82F6;
+  }
+  .info-item b { color: #074D16; }
+  
+  /* INTEREST CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+  }
+  .card {
+    background: linear-gradient(135deg, #D981BB% #DBEAFE 100%);
+    padding: 25px;
+    border-radius: 18px;
+    border: 2px solid #D981BB;
+    transition: 0.3s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(59,130,246,0.2); }
+  .card h3 { color: D981BB; margin-bottom: 10px; }
+  
+  /* LESSONS BOX */
+  .lesson-box {
+    background: #074D16;
+    border: 2px dashed #D981BB;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 15px 0;
+  }
+  
+  /* GALLERY */
+  .gallery { text-align: center; }
+  .gallery img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+  
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; }
+  table th { background: #D981BB; color: green; ng: 15px; text-align: left; }
+  table td { padding: 15px; border-bottom: 1px solid #D981BB; }
+  table tr:hover { background: #D981BB; }
+  
+  footer { 
+    background: #D981BB;
+    text-align: center; 
+    color: green;
+    padding: 40px; 
+    border-radius: 25px;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
 
-      const client = new Client()
+  <header>
+    <h1> HI, WELCOME TO MY WEBPAGEE </h1> 
+    <p class="tagline">Grade 10 Student | Developer
+  </header>
+<nav>
+    <a href="#about">About</a> 
+    <a href="#interests">Interests</a>
+   
+   
+  <div style="flex: 1; min-width: 0;">
+    <div class="info-item"><b> Name : Maria Trecxie C. Odias</div> 
+    <div class="info-item"><b>Age:</b> 15 years old</div>
+    <div class="info-item"><b>Birthday:</b> July 7, 2011</div>
+    <div class="info-item"><b>Favorite Color:</b> green, pink </div>
+  </div>
+  
+</div>
+  <section id="interests">
+    <h2> My Hobbies </h2> 
+  
+      <div class="container">
+        <li> playing online games </li>
+        <li> biking </li> 
+         
+    <h2> Things I Love </h2> 
+    <li> Reading books </li> 
+    <li> Spending time with my loved ones </li> 
+    <li> sleeping </li> 
+    <li> Watching k-drama and anime </li> 
+        
+        
+        
+ </div>
+      
+      <div class="container">
+        <h2>My Goal </h2> 
+        <li> My goal is to enjoy every moment of my life, and live my life without any regrets </li> 
+      
+      </div>
+    </div>
+  </section>
 
-      client.install(document.body)
 
-      window.addEventListener('load', () => {
-        client.start()
-        window.orcaClient = client;
-      })
-
-      // Register PWA Service Worker
-      if (location.protocol.substr(0,4) !== ('file') && 'serviceWorker' in navigator) {
-        try { navigator.serviceWorker.register('sw.js') } catch (err) { console.warn(err) }
-      }
-    </script>
-    <noscript>Your browser must have Javascript enabled to use Orca, <br />try running the <a href='https://git.sr.ht/~rabbits/orca'>terminal version</a> instead.</noscript>
-  </body>
+</div>
+</body>
 </html>
